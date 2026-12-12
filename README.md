@@ -1,9 +1,20 @@
 # k-collections-heap
 
-**规划中 · Planned** · K0083 · P1 · [MIT](LICENSE)
+K 语言的优先队列库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的优先队列库，属于「基础库 / 集合与索引」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+整数二叉最小堆，容量 256，保留重复元素。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/collections.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用
 
-This is a proposed K library. No runtime or release is available yet.
+```k
+import collections_heap from "kense-labs/k-collections-heap@main";
+```
+
+[实际接口](collections_heap.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+
+```sh
+k run tests/e2e.k
+k run verification/model.k
+```
+
+验证域为枚举所有长度四的三值序列并逐次和线性最小值对照，含第五次空弹出。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
