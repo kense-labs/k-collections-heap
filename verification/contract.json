@@ -1,0 +1,8 @@
+{
+  "scope": "整数二叉最小堆，容量 256，保留重复元素。",
+  "domain": "枚举所有长度四的三值序列并逐次和线性最小值对照，含第五次空弹出。",
+  "mutant": [
+    "    while i > 0 { let p = (i - 1) / 2; if h.a[p] <= x { break; } h.a[i] = h.a[p]; i = p; }",
+    "    while i > 0 { let p = (i - 1) / 2; if h.a[p] >= x { break; } h.a[i] = h.a[p]; i = p; }"
+  ]
+}
