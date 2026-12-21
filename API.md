@@ -3,8 +3,14 @@
 建议导入名为 `collections_heap`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-pop_min(input, options) -> Result
-heap_diagnostic(error) -> Diagnostic
+push(h, x) -> bool
+peek_min(h) -> i64, bool
+pop_min(h) -> i64, bool
+replace_min(h, x) -> i64, bool
+len(h) -> i64
+is_empty(h) -> bool
+clear(h)
+heap_diagnostic(h) -> const u8[:]
 ```
 
 | 契约 | 含义 |
