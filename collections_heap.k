@@ -3,22 +3,24 @@ namespace collections_heap;
 import std;
 
 struct Heap { a: i64[256] = [0; 256], n: i64 = 0 }
-fn push(h: Heap&, x: i64) -> bool {
+inline fn push(h: Heap&, x: i64) -> bool {
     if h.n == 256 { return false; }
     var i = h.n; h.n += 1;
     while i > 0 { let p = (i - 1) / 2; if h.a[p] <= x { break; } h.a[i] = h.a[p]; i = p; }
-    h.a[i] = x; return true;
+    h.a[i & 255] = x; return true;
 }
-fn pop_min(h: Heap&) -> i64, bool {
+inline fn pop_min(h: Heap&) -> i64, bool {
     if h.n == 0 { return 0, false; }
-    let result = h.a[0]; h.n -= 1; let x = h.a[h.n];
+    let result = h.a[0];
+    let n = (h.n - 1) & 255; h.n = n; let x = h.a[n];
     var i = 0;
-    while 2 * i + 1 < h.n {
-        var c = 2 * i + 1;
-        if c + 1 < h.n && h.a[c + 1] < h.a[c] { c += 1; }
-        if x <= h.a[c] { break; }
-        h.a[i] = h.a[c]; i = c;
+    while (i << 1) + 1 < n {
+        var c = (i << 1) + 1;
+        if c + 1 < n && h.a[(c + 1) & 255] < h.a[c & 255] { c += 1; }
+        let cv = h.a[c & 255];
+        if x <= cv { break; }
+        h.a[i & 255] = cv; i = c;
     }
-    h.a[i] = x; return result, true;
+    h.a[i & 255] = x; return result, true;
 }
-fn heap_diagnostic(h: Heap&) -> const u8[:] { if h.n == 0 { return "empty"; } if h.n == 256 { return "full"; } return ""; }
+inline fn heap_diagnostic(h: Heap&) -> const u8[:] { if h.n == 0 { return "empty"; } if h.n == 256 { return "full"; } return ""; }
