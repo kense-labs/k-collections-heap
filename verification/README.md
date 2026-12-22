@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `9e5c6859199f476f587a2732968259a62bb2506e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `bd8aa6c3ff5a2cbf5633ff58f0f8c14731c8cc50`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为整数二叉最小堆，容量 256，保留重复元素。
 - [独立判据及枚举](model.k) 生成 405 个观察值，期望为真的有 324 个，为假的有 81 个。
 - 输入边界为枚举所有长度四的三值序列并逐次和线性最小值对照，含第五次空弹出。
-- 契约文件 SHA-256 为 `b3fbb65490ae7d1679110e02fd81937bb7d9ebe41b55283ecdb6e8f19632d322`。
+- 契约文件 SHA-256 为 `192ce629fdd053cf19b9a4772f107e9ea0291dc7fee4684cfb1dcbf5a4ed05ad`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    while i > 0 { let p = (i - 1) / 2; if h.a[p] <= x { break; } h.a[i] = h.a[p]; i = p; }` 改为 `    while i > 0 { let p = (i - 1) / 2; if h.a[p] >= x { break; } h.a[i] = h.a[p]; i = p; }` 后，第 5 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `while i > 0 { let p = (i - 1) >> 1; let pv = h.a[p & 255]; if pv <= x { break; } h.a[i & 255] = pv; i = p; }` 改为 `while i > 0 { let p = (i - 1) >> 1; let pv = h.a[p & 255]; if pv >= x { break; } h.a[i & 255] = pv; i = p; }` 后，第 4 号观察值出现反例。预期 0，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
